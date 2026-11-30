@@ -31,7 +31,9 @@
 
 ## Screenshots
 
-![demo](.assets/demo.png)
+| Demo |
+| :---: |
+| ![Demo](.assets/demo.png) |
 
 ## Usage
 
