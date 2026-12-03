@@ -92,9 +92,7 @@ public class IntegrationSpecs
         );
 
         // Assert
-        new FileInfo(tempFile.Path)
-            .Length.Should()
-            .BeGreaterThan(0);
+        new FileInfo(tempFile.Path).Length.Should().BeGreaterThan(0);
 
         progress.GetValues().Should().NotBeEmpty();
     }
