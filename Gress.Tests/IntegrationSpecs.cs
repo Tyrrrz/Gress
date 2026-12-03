@@ -6,13 +6,12 @@ using AwesomeAssertions;
 using Gress.Integrations;
 using PowerKit;
 using PowerKit.Extensions;
-using Xunit;
 
 namespace Gress.Tests;
 
 public class IntegrationSpecs
 {
-    [Fact]
+    [Test]
     public async Task I_can_copy_a_stream_to_another_stream_with_progress()
     {
         // Arrange
@@ -38,7 +37,7 @@ public class IntegrationSpecs
         progress.GetValues().Should().BeInAscendingOrder();
     }
 
-    [Fact]
+    [Test]
     public async Task I_can_download_a_web_resource_as_a_byte_array_with_progress()
     {
         // Arrange
@@ -57,7 +56,7 @@ public class IntegrationSpecs
         progress.GetValues().Should().NotBeEmpty();
     }
 
-    [Fact]
+    [Test]
     public async Task I_can_download_a_web_resource_as_a_string_with_progress()
     {
         // Arrange
@@ -76,7 +75,7 @@ public class IntegrationSpecs
         progress.GetValues().Should().NotBeEmpty();
     }
 
-    [Fact]
+    [Test]
     public async Task I_can_download_a_web_resource_to_a_file_with_progress()
     {
         // Arrange

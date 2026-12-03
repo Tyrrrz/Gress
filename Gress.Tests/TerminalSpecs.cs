@@ -1,13 +1,12 @@
 using System.ComponentModel;
 using System.Threading;
 using AwesomeAssertions;
-using Xunit;
 
 namespace Gress.Tests;
 
 public class TerminalSpecs
 {
-    [Fact]
+    [Test]
     public void I_can_route_progress_updates_into_a_collection()
     {
         // Arrange
@@ -30,7 +29,7 @@ public class TerminalSpecs
             );
     }
 
-    [Fact]
+    [Test]
     public void I_can_route_progress_updates_into_a_property()
     {
         // Arrange
@@ -45,7 +44,7 @@ public class TerminalSpecs
         progress.Current.Should().Be(Percentage.FromFraction(0.5));
     }
 
-    [Fact]
+    [Test]
     public void I_can_route_progress_updates_into_a_property_with_change_notifications()
     {
         // Arrange

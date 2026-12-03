@@ -1,12 +1,11 @@
 using AwesomeAssertions;
 using Gress.Completable;
-using Xunit;
 
 namespace Gress.Tests;
 
 public class MuxingSpecs
 {
-    [Fact]
+    [Test]
     public void I_can_mux_progress_updates_from_a_single_operation()
     {
         // Arrange
@@ -31,7 +30,7 @@ public class MuxingSpecs
             );
     }
 
-    [Fact]
+    [Test]
     public void I_can_mux_progress_updates_from_multiple_operations()
     {
         // Arrange
@@ -58,7 +57,7 @@ public class MuxingSpecs
             );
     }
 
-    [Fact]
+    [Test]
     public void I_can_mux_progress_updates_from_multiple_operations_with_different_weights()
     {
         // Arrange
@@ -85,7 +84,7 @@ public class MuxingSpecs
             );
     }
 
-    [Fact]
+    [Test]
     public void I_can_mux_progress_updates_from_multiple_operations_with_auto_reset_behavior()
     {
         // Arrange
