@@ -1,13 +1,12 @@
 using System.Linq;
 using AwesomeAssertions;
 using Gress.Completable;
-using Xunit;
 
 namespace Gress.Tests;
 
 public class CompositionSpecs
 {
-    [Fact]
+    [Test]
     public void I_can_transform_progress_updates_into_a_different_type()
     {
         // Arrange
@@ -25,7 +24,7 @@ public class CompositionSpecs
         collector.GetValues().Should().Equal(0, 1, 3, 6);
     }
 
-    [Fact]
+    [Test]
     public void I_can_transform_progress_updates_within_the_same_type()
     {
         // Arrange
@@ -42,7 +41,7 @@ public class CompositionSpecs
         collector.GetValues().Should().Equal(2, 4, 6);
     }
 
-    [Fact]
+    [Test]
     public void I_can_filter_out_progress_updates_that_do_not_satisfy_a_predicate()
     {
         // Arrange
@@ -62,7 +61,7 @@ public class CompositionSpecs
         collector.GetValues().Should().Equal(0, 2, 4);
     }
 
-    [Fact]
+    [Test]
     public void I_can_filter_out_progress_updates_with_duplicate_values()
     {
         // Arrange
@@ -94,7 +93,7 @@ public class CompositionSpecs
             );
     }
 
-    [Fact]
+    [Test]
     public void I_can_filter_out_progress_updates_that_arrive_out_of_order()
     {
         // Arrange
@@ -126,7 +125,7 @@ public class CompositionSpecs
             );
     }
 
-    [Fact]
+    [Test]
     public void I_can_merge_two_progress_handlers_together()
     {
         // Arrange
@@ -160,7 +159,7 @@ public class CompositionSpecs
             );
     }
 
-    [Fact]
+    [Test]
     public void I_can_merge_multiple_progress_handlers_together()
     {
         // Arrange
@@ -190,7 +189,7 @@ public class CompositionSpecs
         }
     }
 
-    [Fact]
+    [Test]
     public void I_can_convert_a_double_based_progress_handler_into_a_percentage_based_handler_using_fraction_mapping()
     {
         // Arrange
@@ -207,7 +206,7 @@ public class CompositionSpecs
         collector.GetValues().Should().Equal(0.1, 0.3, 0.5);
     }
 
-    [Fact]
+    [Test]
     public void I_can_convert_a_double_based_progress_handler_into_a_percentage_based_handler_using_value_mapping()
     {
         // Arrange
@@ -224,7 +223,7 @@ public class CompositionSpecs
         collector.GetValues().Should().Equal(10, 30, 50);
     }
 
-    [Fact]
+    [Test]
     public void I_can_convert_an_integer_based_progress_handler_into_a_percentage_based_handler()
     {
         // Arrange
@@ -241,7 +240,7 @@ public class CompositionSpecs
         collector.GetValues().Should().Equal(10, 30, 50);
     }
 
-    [Fact]
+    [Test]
     public void I_can_convert_a_percentage_based_progress_handler_into_a_double_based_handler_using_fraction_mapping()
     {
         // Arrange
@@ -265,7 +264,7 @@ public class CompositionSpecs
             );
     }
 
-    [Fact]
+    [Test]
     public void I_can_convert_a_percentage_based_progress_handler_into_a_double_based_handler_using_value_mapping()
     {
         // Arrange
@@ -289,7 +288,7 @@ public class CompositionSpecs
             );
     }
 
-    [Fact]
+    [Test]
     public void I_can_convert_a_percentage_based_progress_handler_into_an_integer_based_handler()
     {
         // Arrange
@@ -313,7 +312,7 @@ public class CompositionSpecs
             );
     }
 
-    [Fact]
+    [Test]
     public void I_can_convert_a_normal_progress_handler_into_a_completable_handler()
     {
         // Arrange

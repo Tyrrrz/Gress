@@ -8,21 +8,16 @@
     Height="400"
     x:DataType="viewModels:MainViewModel"
     Icon="/favicon.ico"
-    WindowStartupLocation="CenterScreen">
+    WindowStartupLocation="CenterScreen"
+>
     <Window.DataContext>
         <viewModels:MainViewModel />
     </Window.DataContext>
 
     <Grid RowDefinitions="Auto,*,Auto">
         <!--  Aggregated progress  -->
-        <StackPanel
-            Grid.Row="0"
-            Margin="16"
-            Orientation="Vertical">
-            <TextBlock
-                FontSize="18"
-                FontWeight="SemiBold"
-                Text="Summary" />
+        <StackPanel Grid.Row="0" Margin="16" Orientation="Vertical">
+            <TextBlock FontSize="18" FontWeight="SemiBold" Text="Summary" />
             <StackPanel Margin="16" Orientation="Vertical">
                 <!--  Overview  -->
                 <TextBlock>
@@ -39,23 +34,19 @@
                     Margin="0,16,0,0"
                     Maximum="1"
                     Minimum="0"
-                    Value="{Binding Progress.Current.Fraction, Mode=OneWay}" />
+                    Value="{Binding Progress.Current.Fraction, Mode=OneWay}"
+                />
             </StackPanel>
         </StackPanel>
 
         <!--  Active operations  -->
-        <StackPanel
-            Grid.Row="1"
-            Margin="16"
-            Orientation="Vertical">
-            <TextBlock
-                FontSize="18"
-                FontWeight="SemiBold"
-                Text="Operations" />
+        <StackPanel Grid.Row="1" Margin="16" Orientation="Vertical">
+            <TextBlock FontSize="18" FontWeight="SemiBold" Text="Operations" />
             <ScrollViewer
                 Margin="16"
                 HorizontalScrollBarVisibility="Disabled"
-                VerticalScrollBarVisibility="Auto">
+                VerticalScrollBarVisibility="Auto"
+            >
                 <Panel>
                     <!--  List  -->
                     <ItemsControl ItemsSource="{Binding Operations}">
@@ -65,10 +56,16 @@
                                     <!--  Overview  -->
                                     <TextBlock Margin="0,2,0,0" DockPanel.Dock="Left">
                                         <Run Text="Weight:" />
-                                        <Run FontWeight="SemiBold" Text="{Binding Weight, Mode=OneWay}" />
+                                        <Run
+                                            FontWeight="SemiBold"
+                                            Text="{Binding Weight, Mode=OneWay}"
+                                        />
                                         <Run />
                                         <Run Text="Progress:" />
-                                        <Run FontWeight="SemiBold" Text="{Binding Progress.Current, Mode=OneWay}" />
+                                        <Run
+                                            FontWeight="SemiBold"
+                                            Text="{Binding Progress.Current, Mode=OneWay}"
+                                        />
                                     </TextBlock>
 
                                     <!--  Progress  -->
@@ -76,28 +73,32 @@
                                         DockPanel.Dock="Right"
                                         Maximum="1"
                                         Minimum="0"
-                                        Value="{Binding Progress.Current.Fraction, Mode=OneWay}" />
+                                        Value="{Binding Progress.Current.Fraction, Mode=OneWay}"
+                                    />
                                 </DockPanel>
                             </DataTemplate>
                         </ItemsControl.ItemTemplate>
                     </ItemsControl>
 
                     <!--  Placeholder  -->
-                    <TextBlock IsVisible="{Binding !Operations.Count}" Text="Start a new operation by clicking the button below..." />
+                    <TextBlock
+                        IsVisible="{Binding !Operations.Count}"
+                        Text="Start a new operation by clicking the button below..."
+                    />
                 </Panel>
             </ScrollViewer>
         </StackPanel>
 
         <!--  New operation  -->
-        <DockPanel
-            Grid.Row="2"
-            Margin="16"
-            LastChildFill="False">
+        <DockPanel Grid.Row="2" Margin="16" LastChildFill="False">
             <!--  Weight  -->
             <StackPanel DockPanel.Dock="Left" Orientation="Horizontal">
                 <TextBlock VerticalAlignment="Center">
                     <Run Text="Weight:" />
-                    <Run FontWeight="SemiBold" Text="{Binding Value, ElementName=WeightSlider, Mode=OneWay}" />
+                    <Run
+                        FontWeight="SemiBold"
+                        Text="{Binding Value, ElementName=WeightSlider, Mode=OneWay}"
+                    />
                 </TextBlock>
                 <Slider
                     x:Name="WeightSlider"
@@ -106,7 +107,8 @@
                     IsSnapToTickEnabled="True"
                     Maximum="10"
                     Minimum="1"
-                    TickFrequency="1" />
+                    TickFrequency="1"
+                />
             </StackPanel>
 
             <!--  Start button  -->
@@ -114,7 +116,8 @@
                 Command="{Binding PerformWorkCommand}"
                 CommandParameter="{Binding Value, ElementName=WeightSlider}"
                 Content="Start Operation"
-                DockPanel.Dock="Right" />
+                DockPanel.Dock="Right"
+            />
         </DockPanel>
     </Grid>
 </Window>

@@ -68,16 +68,15 @@ public static class HttpContentExtensions
             CancellationToken cancellationToken = default
         )
         {
-            var encoding =
-                content
-                    .Headers.ContentType?.CharSet?.Pipe(c =>
-                        Encoding
-                            .GetEncodings()
-                            .FirstOrDefault(e =>
-                                string.Equals(e.Name, c, StringComparison.OrdinalIgnoreCase)
-                            )
-                    )
-                    ?.GetEncoding()
+            var encoding = content
+                .Headers.ContentType?.CharSet?.Pipe(c =>
+                    Encoding
+                        .GetEncodings()
+                        .FirstOrDefault(e =>
+                            string.Equals(e.Name, c, StringComparison.OrdinalIgnoreCase)
+                        )
+                )
+                ?.GetEncoding()
                 ?? Encoding.UTF8;
 
             using var buffer = await content
